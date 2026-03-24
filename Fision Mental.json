@@ -1,7 +1,7 @@
 {
   "firstLayout": "",
   "gdVersion": {
-    "build": 261,
+    "build": 258,
     "major": 5,
     "minor": 6,
     "revision": 0
@@ -53,6 +53,7 @@
     "authorUsernames": [],
     "categories": [],
     "playableDevices": [
+      "mobile",
       "mobile"
     ],
     "extensionProperties": [],
@@ -779,7 +780,7 @@
       "title": "",
       "v": 6,
       "uiSettings": {
-        "grid": false,
+        "grid": true,
         "gridType": "rectangular",
         "gridWidth": 32,
         "gridHeight": 32,
@@ -789,8 +790,8 @@
         "gridOffsetZ": 0,
         "gridColor": 10401023,
         "gridAlpha": 0.8,
-        "snap": false,
-        "zoomFactor": 1.1343715797160965,
+        "snap": true,
+        "zoomFactor": 2.432347728232826,
         "windowMask": false,
         "selectedLayer": "",
         "gameEditorMode": "instances-editor"
@@ -802,48 +803,14 @@
           "angle": 0,
           "customSize": true,
           "depth": 1,
-          "height": 32,
-          "keepRatio": true,
-          "layer": "HUD",
-          "name": "T_score",
-          "persistentUuid": "6a0379e9-1e00-4993-868a-2b739960c3a0",
-          "width": 78,
-          "x": 13,
-          "y": 13,
-          "zOrder": 1,
-          "numberProperties": [],
-          "stringProperties": [],
-          "initialVariables": []
-        },
-        {
-          "angle": 0,
-          "customSize": true,
-          "depth": 1,
-          "height": 42,
-          "keepRatio": true,
-          "layer": "HUD",
-          "name": "T_puntaje",
-          "persistentUuid": "557392b9-6a4b-41bd-8d8d-6134fb9ab5f3",
-          "width": 83,
-          "x": 90,
-          "y": 14,
-          "zOrder": 2,
-          "numberProperties": [],
-          "stringProperties": [],
-          "initialVariables": []
-        },
-        {
-          "angle": 0,
-          "customSize": true,
-          "depth": 1,
           "height": 78,
           "keepRatio": true,
           "layer": "HUD",
           "name": "Plaforma",
           "persistentUuid": "465a253b-9bc3-4423-b7f9-5b6d35cbac86",
           "width": 148,
-          "x": 40,
-          "y": 619,
+          "x": 47,
+          "y": 358,
           "zOrder": 3,
           "numberProperties": [],
           "stringProperties": [],
@@ -859,8 +826,8 @@
           "name": "Plaforma",
           "persistentUuid": "4af1bba0-b40d-472b-a343-bbfca46a5dfd",
           "width": 148,
-          "x": 193,
-          "y": 561,
+          "x": 130,
+          "y": 577,
           "zOrder": 3,
           "numberProperties": [],
           "stringProperties": [],
@@ -868,15 +835,16 @@
         },
         {
           "angle": 0,
-          "customSize": false,
-          "height": 0,
+          "customSize": true,
+          "depth": 1,
+          "height": 39,
           "keepRatio": true,
           "layer": "HUD",
           "name": "Prota",
           "persistentUuid": "2ae3869c-2f10-4a6a-a13c-6a5d6a979f74",
-          "width": 0,
-          "x": 63,
-          "y": 561,
+          "width": 52,
+          "x": 67,
+          "y": 202,
           "zOrder": 4,
           "numberProperties": [],
           "stringProperties": [],
@@ -932,6 +900,56 @@
           "numberProperties": [],
           "stringProperties": [],
           "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": true,
+          "depth": 1,
+          "height": 32,
+          "keepRatio": true,
+          "layer": "HUD",
+          "name": "Suelo_1",
+          "persistentUuid": "46f700c4-68a5-477a-82b7-f8253c7522fb",
+          "width": 586,
+          "x": -74,
+          "y": 704,
+          "zOrder": 7,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "keepRatio": true,
+          "layer": "",
+          "name": "T_score",
+          "persistentUuid": "18926cf1-a601-4e30-906c-0785138f052f",
+          "width": 0,
+          "x": 8,
+          "y": 2,
+          "zOrder": 8,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": true,
+          "depth": 1,
+          "height": 28,
+          "keepRatio": true,
+          "layer": "",
+          "name": "T_puntaje",
+          "persistentUuid": "4ca88eb5-1dc3-45d8-bcdd-30e70dca3df1",
+          "width": 83,
+          "x": 84,
+          "y": 1,
+          "zOrder": 9,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
         }
       ],
       "objects": [
@@ -945,12 +963,7 @@
           "underlined": false,
           "variables": [],
           "effects": [],
-          "behaviors": [
-            {
-              "name": "InOnScreen",
-              "type": "IsOnScreen::InOnScreen"
-            }
-          ],
+          "behaviors": [],
           "string": "Score:",
           "font": "",
           "textAlignment": "left",
@@ -1027,12 +1040,28 @@
           }
         },
         {
-          "adaptCollisionMaskAutomatically": true,
+          "adaptCollisionMaskAutomatically": false,
           "assetStoreId": "",
           "name": "Prota",
           "type": "Sprite",
           "updateIfNotVisible": false,
-          "variables": [],
+          "variables": [
+            {
+              "name": "Quieto",
+              "type": "string",
+              "value": "quieto"
+            },
+            {
+              "name": "Ataque",
+              "type": "string",
+              "value": "ataque"
+            },
+            {
+              "name": "is_attacking",
+              "type": "boolean",
+              "value": false
+            }
+          ],
           "effects": [],
           "behaviors": [
             {
@@ -1051,6 +1080,9 @@
               "Flippable": "Flippable"
             },
             {
+              "isFolded": true,
+              "name": "PlatformerObject",
+              "type": "PlatformBehavior::PlatformerObjectBehavior",
               "acceleration": 0,
               "canGoDownFromJumpthru": true,
               "canGrabPlatforms": false,
@@ -1058,15 +1090,12 @@
               "deceleration": 1000,
               "gravity": 900,
               "ignoreDefaultControls": false,
-              "isFolded": true,
               "jumpSpeed": 500,
               "jumpSustainTime": 0.2,
               "ladderClimbingSpeed": 150,
               "maxFallingSpeed": 500,
               "maxSpeed": 200,
-              "name": "PlatformerObject",
               "slopeMaxAngle": 60,
-              "type": "PlatformBehavior::PlatformerObjectBehavior",
               "useLegacyTrajectory": false,
               "useRepeatedJump": false,
               "xGrabTolerance": 10,
@@ -1126,6 +1155,9 @@
               "IsCalledManually": false
             },
             {
+              "isFolded": true,
+              "name": "TopDownMovement",
+              "type": "TopDownMovementBehavior::TopDownMovementBehavior",
               "acceleration": 400,
               "allowDiagonals": true,
               "angleOffset": 0,
@@ -1133,12 +1165,9 @@
               "customIsometryAngle": 30,
               "deceleration": 800,
               "ignoreDefaultControls": false,
-              "isFolded": true,
               "maxSpeed": 200,
               "movementAngleOffset": 0,
-              "name": "TopDownMovement",
               "rotateObject": false,
-              "type": "TopDownMovementBehavior::TopDownMovementBehavior",
               "useLegacyTurnBack": false,
               "viewpoint": "TopDown"
             }
@@ -1170,19 +1199,23 @@
                       "customCollisionMask": [
                         [
                           {
-                            "x": 18,
-                            "y": 7
+                            "x": 24.5,
+                            "y": 14
                           },
                           {
-                            "x": 35,
-                            "y": 7
+                            "x": 28.5,
+                            "y": 8
                           },
                           {
-                            "x": 35,
+                            "x": 32.5,
+                            "y": 13.5
+                          },
+                          {
+                            "x": 33.5,
                             "y": 40
                           },
                           {
-                            "x": 18,
+                            "x": 20.5,
                             "y": 40
                           }
                         ]
@@ -1206,19 +1239,23 @@
                       "customCollisionMask": [
                         [
                           {
-                            "x": 18,
-                            "y": 7
+                            "x": 24.5,
+                            "y": 14
                           },
                           {
-                            "x": 35,
-                            "y": 7
+                            "x": 28.5,
+                            "y": 8
                           },
                           {
-                            "x": 35,
+                            "x": 32.5,
+                            "y": 13.5
+                          },
+                          {
+                            "x": 33.5,
                             "y": 40
                           },
                           {
-                            "x": 18,
+                            "x": 20.5,
                             "y": 40
                           }
                         ]
@@ -1242,19 +1279,23 @@
                       "customCollisionMask": [
                         [
                           {
-                            "x": 18,
-                            "y": 7
+                            "x": 24.5,
+                            "y": 14
                           },
                           {
-                            "x": 35,
-                            "y": 7
+                            "x": 28.5,
+                            "y": 8
                           },
                           {
-                            "x": 35,
+                            "x": 32.5,
+                            "y": 13.5
+                          },
+                          {
+                            "x": 33.5,
                             "y": 40
                           },
                           {
-                            "x": 18,
+                            "x": 20.5,
                             "y": 40
                           }
                         ]
@@ -1290,19 +1331,23 @@
                       "customCollisionMask": [
                         [
                           {
-                            "x": 18,
-                            "y": 7
+                            "x": 24.5,
+                            "y": 14
                           },
                           {
-                            "x": 35,
-                            "y": 7
+                            "x": 28.5,
+                            "y": 8
                           },
                           {
-                            "x": 35,
+                            "x": 32.5,
+                            "y": 13.5
+                          },
+                          {
+                            "x": 33.5,
                             "y": 40
                           },
                           {
-                            "x": 18,
+                            "x": 20.5,
                             "y": 40
                           }
                         ]
@@ -1326,19 +1371,23 @@
                       "customCollisionMask": [
                         [
                           {
-                            "x": 18,
-                            "y": 7
+                            "x": 24.5,
+                            "y": 14
                           },
                           {
-                            "x": 35,
-                            "y": 7
+                            "x": 28.5,
+                            "y": 8
                           },
                           {
-                            "x": 35,
+                            "x": 32.5,
+                            "y": 13.5
+                          },
+                          {
+                            "x": 33.5,
                             "y": 40
                           },
                           {
-                            "x": 18,
+                            "x": 20.5,
                             "y": 40
                           }
                         ]
@@ -1362,19 +1411,23 @@
                       "customCollisionMask": [
                         [
                           {
-                            "x": 18,
-                            "y": 7
+                            "x": 24.5,
+                            "y": 14
                           },
                           {
-                            "x": 35,
-                            "y": 7
+                            "x": 28.5,
+                            "y": 8
                           },
                           {
-                            "x": 35,
+                            "x": 32.5,
+                            "y": 13.5
+                          },
+                          {
+                            "x": 33.5,
                             "y": 40
                           },
                           {
-                            "x": 18,
+                            "x": 20.5,
                             "y": 40
                           }
                         ]
@@ -1398,19 +1451,23 @@
                       "customCollisionMask": [
                         [
                           {
-                            "x": 18,
-                            "y": 7
+                            "x": 24.5,
+                            "y": 14
                           },
                           {
-                            "x": 35,
-                            "y": 7
+                            "x": 28.5,
+                            "y": 8
                           },
                           {
-                            "x": 35,
+                            "x": 32.5,
+                            "y": 13.5
+                          },
+                          {
+                            "x": 33.5,
                             "y": 40
                           },
                           {
-                            "x": 18,
+                            "x": 20.5,
                             "y": 40
                           }
                         ]
@@ -1434,19 +1491,23 @@
                       "customCollisionMask": [
                         [
                           {
-                            "x": 18,
-                            "y": 7
+                            "x": 24.5,
+                            "y": 14
                           },
                           {
-                            "x": 35,
-                            "y": 7
+                            "x": 28.5,
+                            "y": 8
                           },
                           {
-                            "x": 35,
+                            "x": 32.5,
+                            "y": 13.5
+                          },
+                          {
+                            "x": 33.5,
                             "y": 40
                           },
                           {
-                            "x": 18,
+                            "x": 20.5,
                             "y": 40
                           }
                         ]
@@ -1470,19 +1531,23 @@
                       "customCollisionMask": [
                         [
                           {
-                            "x": 18,
-                            "y": 7
+                            "x": 24.5,
+                            "y": 14
                           },
                           {
-                            "x": 35,
-                            "y": 7
+                            "x": 28.5,
+                            "y": 8
                           },
                           {
-                            "x": 35,
+                            "x": 32.5,
+                            "y": 13.5
+                          },
+                          {
+                            "x": 33.5,
                             "y": 40
                           },
                           {
-                            "x": 18,
+                            "x": 20.5,
                             "y": 40
                           }
                         ]
@@ -1506,19 +1571,23 @@
                       "customCollisionMask": [
                         [
                           {
-                            "x": 18,
-                            "y": 7
+                            "x": 24.5,
+                            "y": 14
                           },
                           {
-                            "x": 35,
-                            "y": 7
+                            "x": 28.5,
+                            "y": 8
                           },
                           {
-                            "x": 35,
+                            "x": 32.5,
+                            "y": 13.5
+                          },
+                          {
+                            "x": 33.5,
                             "y": 40
                           },
                           {
-                            "x": 18,
+                            "x": 20.5,
                             "y": 40
                           }
                         ]
@@ -1542,19 +1611,23 @@
                       "customCollisionMask": [
                         [
                           {
-                            "x": 18,
-                            "y": 7
+                            "x": 24.5,
+                            "y": 14
                           },
                           {
-                            "x": 35,
-                            "y": 7
+                            "x": 28.5,
+                            "y": 8
                           },
                           {
-                            "x": 35,
+                            "x": 32.5,
+                            "y": 13.5
+                          },
+                          {
+                            "x": 33.5,
                             "y": 40
                           },
                           {
-                            "x": 18,
+                            "x": 20.5,
                             "y": 40
                           }
                         ]
@@ -1590,19 +1663,23 @@
                       "customCollisionMask": [
                         [
                           {
-                            "x": 18,
-                            "y": 7
+                            "x": 24.5,
+                            "y": 14
                           },
                           {
-                            "x": 35,
-                            "y": 7
+                            "x": 28.5,
+                            "y": 8
                           },
                           {
-                            "x": 35,
+                            "x": 32.5,
+                            "y": 13.5
+                          },
+                          {
+                            "x": 33.5,
                             "y": 40
                           },
                           {
-                            "x": 18,
+                            "x": 20.5,
                             "y": 40
                           }
                         ]
@@ -1626,19 +1703,23 @@
                       "customCollisionMask": [
                         [
                           {
-                            "x": 18,
-                            "y": 7
+                            "x": 24.5,
+                            "y": 14
                           },
                           {
-                            "x": 35,
-                            "y": 7
+                            "x": 28.5,
+                            "y": 8
                           },
                           {
-                            "x": 35,
+                            "x": 32.5,
+                            "y": 13.5
+                          },
+                          {
+                            "x": 33.5,
                             "y": 40
                           },
                           {
-                            "x": 18,
+                            "x": 20.5,
                             "y": 40
                           }
                         ]
@@ -1662,19 +1743,23 @@
                       "customCollisionMask": [
                         [
                           {
-                            "x": 18,
-                            "y": 7
+                            "x": 24.5,
+                            "y": 14
                           },
                           {
-                            "x": 35,
-                            "y": 7
+                            "x": 28.5,
+                            "y": 8
                           },
                           {
-                            "x": 35,
+                            "x": 32.5,
+                            "y": 13.5
+                          },
+                          {
+                            "x": 33.5,
                             "y": 40
                           },
                           {
-                            "x": 18,
+                            "x": 20.5,
                             "y": 40
                           }
                         ]
@@ -1696,10 +1781,10 @@
           "effects": [],
           "behaviors": [
             {
-              "canBeGrabbed": true,
               "name": "Platform",
-              "platformType": "NormalPlatform",
               "type": "PlatformBehavior::PlatformBehavior",
+              "canBeGrabbed": true,
+              "platformType": "NormalPlatform",
               "yGrabOffset": 0
             }
           ],
@@ -1770,20 +1855,20 @@
           "effects": [],
           "behaviors": [
             {
+              "name": "Anchor",
+              "type": "AnchorBehavior::AnchorBehavior",
               "bottomEdgeAnchor": 2,
               "leftEdgeAnchor": 0,
-              "name": "Anchor",
               "relativeToOriginalWindowSize": true,
               "rightEdgeAnchor": 0,
               "topEdgeAnchor": 2,
-              "type": "AnchorBehavior::AnchorBehavior",
               "useLegacyBottomAndRightAnchors": false
             },
             {
-              "canBeGrabbed": true,
               "name": "Platform",
-              "platformType": "NormalPlatform",
               "type": "PlatformBehavior::PlatformBehavior",
+              "canBeGrabbed": true,
+              "platformType": "NormalPlatform",
               "yGrabOffset": 0
             }
           ]
@@ -1813,14 +1898,14 @@
         {
           "type": "BuiltinCommonInstructions::Comment",
           "color": {
-            "b": 120,
-            "g": 203,
-            "r": 247,
+            "b": 109,
+            "g": 230,
+            "r": 255,
             "textB": 0,
             "textG": 0,
             "textR": 0
           },
-          "comment": "Personaje"
+          "comment": "Escenario"
         },
         {
           "type": "BuiltinCommonInstructions::Standard",
@@ -1881,6 +1966,18 @@
           ]
         },
         {
+          "type": "BuiltinCommonInstructions::Comment",
+          "color": {
+            "b": 120,
+            "g": 203,
+            "r": 247,
+            "textB": 0,
+            "textG": 0,
+            "textR": 0
+          },
+          "comment": "Personaje"
+        },
+        {
           "type": "BuiltinCommonInstructions::Standard",
           "conditions": [],
           "actions": [
@@ -1918,6 +2015,17 @@
                 "Prota",
                 "TopDownMovement"
               ]
+            },
+            {
+              "type": {
+                "value": "BooleanObjectVariable"
+              },
+              "parameters": [
+                "Prota",
+                "is_attacking",
+                "=",
+                ""
+              ]
             }
           ],
           "actions": [
@@ -1939,39 +2047,22 @@
           "conditions": [
             {
               "type": {
-                "inverted": true,
-                "value": "TopDownMovementBehavior::IsMoving"
-              },
-              "parameters": [
-                "Prota",
-                "TopDownMovement"
-              ]
-            }
-          ],
-          "actions": [
-            {
-              "type": {
-                "value": "AnimatableCapability::AnimatableBehavior::SetName"
-              },
-              "parameters": [
-                "Prota",
-                "Animation",
-                "=",
-                "\"quieto\""
-              ]
-            }
-          ]
-        },
-        {
-          "type": "BuiltinCommonInstructions::Standard",
-          "conditions": [
-            {
-              "type": {
                 "value": "KeyFromTextJustPressed"
               },
               "parameters": [
                 "",
                 "\"e\""
+              ]
+            },
+            {
+              "type": {
+                "value": "BooleanObjectVariable"
+              },
+              "parameters": [
+                "Prota",
+                "is_attacking",
+                "False",
+                ""
               ]
             }
           ],
@@ -1985,6 +2076,75 @@
                 "Animation",
                 "=",
                 "\"ataque\""
+              ]
+            },
+            {
+              "type": {
+                "value": "SetBooleanObjectVariable"
+              },
+              "parameters": [
+                "Prota",
+                "is_attacking",
+                "True",
+                ""
+              ]
+            },
+            {
+              "type": {
+                "value": "Wait"
+              },
+              "parameters": [
+                "0.3"
+              ]
+            },
+            {
+              "type": {
+                "value": "SetBooleanObjectVariable"
+              },
+              "parameters": [
+                "Prota",
+                "is_attacking",
+                "False",
+                ""
+              ]
+            }
+          ]
+        },
+        {
+          "type": "BuiltinCommonInstructions::Standard",
+          "conditions": [
+            {
+              "type": {
+                "inverted": true,
+                "value": "TopDownMovementBehavior::IsMoving"
+              },
+              "parameters": [
+                "Prota",
+                "TopDownMovement"
+              ]
+            },
+            {
+              "type": {
+                "value": "BooleanObjectVariable"
+              },
+              "parameters": [
+                "Prota",
+                "is_attacking",
+                "=",
+                ""
+              ]
+            }
+          ],
+          "actions": [
+            {
+              "type": {
+                "value": "AnimatableCapability::AnimatableBehavior::SetName"
+              },
+              "parameters": [
+                "Prota",
+                "Animation",
+                "=",
+                "\"quieto\""
               ]
             }
           ]
@@ -2021,6 +2181,7 @@
           "effects": [
             {
               "effectType": "Scene3D::HemisphereLight",
+              "folded": true,
               "name": "3D Ambient Hemisphere Light",
               "doubleParameters": {
                 "elevation": 40,
@@ -2036,6 +2197,7 @@
             },
             {
               "effectType": "Scene3D::DirectionalLight",
+              "folded": true,
               "name": "3D Sun Light",
               "doubleParameters": {
                 "distanceFromCamera": 1500,
@@ -2127,10 +2289,6 @@
         {
           "name": "Flippable",
           "type": "FlippableCapability::FlippableBehavior"
-        },
-        {
-          "name": "InOnScreen",
-          "type": "IsOnScreen::InOnScreen"
         },
         {
           "name": "Opacity",
@@ -2264,7 +2422,6 @@
     {
       "author": "",
       "category": "User interface",
-      "dimension": "2D",
       "extensionNamespace": "",
       "fullName": "Labeled button",
       "gdevelopVersion": ">=5.5.230",
@@ -6796,7 +6953,6 @@
     {
       "author": "",
       "category": "Movement",
-      "dimension": "2D",
       "extensionNamespace": "",
       "fullName": "Platformer character animator",
       "gdevelopVersion": ">=5.5.222",
@@ -8184,7 +8340,6 @@
     {
       "author": "",
       "category": "Camera",
-      "dimension": "2D",
       "extensionNamespace": "",
       "fullName": "Smooth Camera",
       "gdevelopVersion": ">=5.5.222",
@@ -13573,7 +13728,6 @@
     {
       "author": "Silver-Streak, @Bouh, Tristan Rhodes",
       "category": "Game mechanic",
-      "dimension": "2D",
       "extensionNamespace": "",
       "fullName": "Object \"Is On Screen\" Detection",
       "gdevelopVersion": "",
